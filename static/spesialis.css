@@ -1,0 +1,1256 @@
+/* --- Global Reset & Body Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #004f9e 0%, #1a5b49 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+/* --- Header & Navigation Styles --- */
+.header {
+    background: linear-gradient(135deg, #004f9e 0%, #1a5b49 100%);
+    padding: 16px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #0073CF 0%, #2DC5A1 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 15px rgba(0, 115, 207, 0.3);
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+    align-items: center;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 4px;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #2DC5A1;
+}
+
+.auth-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.btn-login, .btn-register {
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-login {
+    color: white;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-register {
+    background: linear-gradient(135deg, #0073CF 0%, #2DC5A1 100%);
+    color: white;
+    border: none;
+}
+
+/* --- Main Container & Search/Filter --- */
+.main-container {
+    padding: 110px 20px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.page-title {
+    text-align: center;
+    color: white;
+    margin-bottom: 40px;
+}
+
+.page-title h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.search-filter-section {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.search-bar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 250px;
+    padding: 12px 20px;
+    border: 2px solid #e9ecef;
+    border-radius: 25px;
+    font-size: 1rem;
+}
+
+.search-btn {
+    background: linear-gradient(135deg, #0073CF 0%, #2DC5A1 100%);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-label {
+    font-weight: 600;
+    color: #333;
+}
+
+.filter-select {
+    padding: 10px 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    background: white;
+}
+
+/* --- Specialist Card Grid --- */
+.specialists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.specialist-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.specialist-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.specialist-header {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.specialist-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0073CF 0%, #2DC5A1 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.specialist-info {
+    flex: 1;
+}
+
+.specialist-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.specialist-title {
+    color: #0073CF;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.specialist-specialization {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.specialization-tag {
+    background: rgba(0, 115, 207, 0.1);
+    color: #0073CF;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.specialist-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.stat-number {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0073CF;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.pricing-section {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: linear-gradient(135deg, rgba(0, 115, 207, 0.1) 0%, rgba(45, 197, 161, 0.1) 100%);
+    border-radius: 15px;
+}
+
+.price-note {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.pricing-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.price-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 10px;
+    font-size: 0.85rem;
+}
+
+.price-type {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.price-amount {
+    font-weight: 700;
+    color: #0073CF;
+}
+
+.specialist-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.btn-book, .btn-profile {
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    text-decoration: none;
+}
+
+.btn-book {
+    background: linear-gradient(135deg, #0073CF 0%, #2DC5A1 100%);
+    color: white;
+}
+
+.btn-profile {
+    background: transparent;
+    color: #0073CF;
+    border: 2px solid #0073CF;
+}
+
+.btn-book:hover, .btn-profile:hover {
+    transform: translateY(-2px);
+}
+
+/* --- General Modal Styles (For Specialist Profile) --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: white;
+    margin: 3% auto;
+    padding: 0;
+    border-radius: 25px;
+    width: 95%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #0073CF 0%, #2DC5A1 100%);
+    color: white;
+    padding: 25px 30px;
+    border-radius: 25px 25px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.close {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.2);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.profile-section {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.profile-avatar-large {
+    width: 200px;
+    height: 200px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #0073CF 0%, #2DC5A1 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 4rem;
+    font-weight: 700;
+}
+
+.profile-details h2 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.profile-description {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.credentials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.credential-item {
+    background: #f8f9fa;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* Booking Modal Section (inside Specialist Profile Modal) */
+.booking-section {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 30px;
+}
+
+.booking-section h3 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.session-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.session-option {
+    background: white;
+    border: 2px solid #e9ecef;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.session-option:hover, .session-option.active {
+    border-color: #0073CF;
+    background: rgba(0, 115, 207, 0.1);
+}
+
+.session-option.active::after {
+    content: '✓';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #0073CF;
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.session-option i {
+    font-size: 2rem;
+    color: #0073CF;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.session-option h4 {
+    color: #333;
+    margin-bottom: 5px;
+    font-size: 1rem;
+}
+
+.session-option .session-price {
+    font-weight: 700;
+    color: #0073CF;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.session-option .session-duration {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.consultation-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.consult-option {
+    background: white;
+    border: 2px solid #e9ecef;
+    padding: 15px 10px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.consult-option:hover, .consult-option.active {
+    border-color: #0073CF;
+    background: rgba(0, 115, 207, 0.1);
+}
+
+.consult-option.active::after {
+    content: '✓';
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #0073CF;
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.consult-option i {
+    font-size: 1.5rem;
+    color: #0073CF;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #333;
+}
+
+.form-control {
+    padding: 12px 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #0073CF;
+}
+
+.date-time-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.pricing-summary {
+    background: white;
+    border: 2px solid #0073CF;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.pricing-breakdown {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    padding: 5px 0;
+}
+
+.pricing-breakdown.total {
+    border-top: 2px solid #e9ecef;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #0073CF;
+}
+
+.btn-send {
+    background: linear-gradient(135deg, #0073CF 0%, #2DC5A1 100%);
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.btn-send:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 115, 207, 0.4);
+}
+
+.btn-send:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* --- Payment Modal Styles (OPTIMIZED FOR SPACE & CARD-LIKE) --- */
+.modal-content.payment-modal-content {
+    /* margin: 8% auto; */
+    max-width: 500px;
+    max-height: 85vh; 
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column; /* Key for internal scrolling */
+}
+
+/* Header style for Payment Modal - clean and solid */
+.payment-modal-content .modal-header {
+    background: white; /* Override the gradient header */
+    color: #333;
+    padding: 30px;
+    border-radius: 20px 20px 0 0;
+    border-bottom: 2px solid #f0f0f0; 
+    flex-shrink: 0;
+}
+
+.payment-modal-content .modal-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.payment-modal-content .close {
+    font-size: 32px;
+    color: #333; /* Override close button color for light background */
+    background: none; 
+}
+
+.payment-modal-content .modal-body {
+    padding: 30px;
+    overflow-y: auto; /* Key: Scrollable body */
+    flex-grow: 1; 
+}
+
+/* Total Payment Summary */
+.total-payment-summary {
+    margin-bottom: 25px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.total-payment-amount {
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+/* Category Label */
+.payment-category {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #333;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+    padding: 0;
+}
+
+.payment-option {
+    padding: 20px 25px;
+    border: 2px solid #e9ecef;
+    border-radius: 15px;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.payment-option:hover, .payment-option.active {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border-color: #0073CF;
+}
+
+.payment-details {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.payment-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 10px;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: white; /* Default icon color */
+}
+
+.payment-option span {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.payment-arrow {
+    font-size: 1.8rem;
+    color: #999;
+    flex-shrink: 0;
+}
+
+/* --- Payment Brand Colors (Harus sesuai dengan class di HTML/EJS) --- */
+.payment-icon.gopay { background-color: #00AA13; }
+.payment-icon.dana { background-color: #118EEA; }
+.payment-icon.ovo { background-color: #4C3494; }
+.payment-icon.shopeepay { background-color: #EE4D2D; }
+
+.payment-icon.bank { background-color: #003d7a; } 
+.payment-icon.bni { background-color: #F47920; }
+.payment-icon.qris { background-color: #D32F2F; }
+
+/* --- Konfirmasi Pembayaran Modal Styles --- */
+
+/* Menggunakan kembali modal-content base, tetapi dengan penambahan kelas */
+.confirmation-modal-content {
+    max-width: 500px;
+    text-align: center;
+    padding: 30px; /* Tambahkan padding agar tidak terlalu mepet */
+    border-radius: 20px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #333;
+}
+
+.success-icon {
+    font-size: 60px;
+    color: #4CAF50; /* Warna hijau success */
+    margin: 20px 0;
+}
+
+.confirmation-title {
+    color: #4CAF50;
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+}
+
+.confirmation-subtitle {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+
+.payment-details-card {
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.payment-details-card h3 {
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 1.3rem;
+}
+
+.detail-row {
+    margin: 15px 0;
+}
+
+.detail-label {
+    color: #666;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.detail-value {
+    font-weight: bold;
+    font-size: 18px;
+    color: #333;
+}
+
+.detail-price {
+    color: #4CAF50; /* Warna hijau untuk harga total */
+    margin: 5px 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.booking-info-alert {
+    text-align: left;
+    background: #fff3cd; /* Warna kuning muda */
+    color: #856404; /* Warna teks kuning gelap */
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #ffeeba;
+}
+
+.booking-info-alert h4 {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.booking-info-alert p {
+    margin: 5px 0;
+    font-size: 0.95rem;
+}
+
+/* Menggunakan kembali .btn-send dari CSS utama */
+.btn-send.finish-button {
+    background: #4CAF50; /* Ganti warna finish button menjadi hijau solid */
+    width: 100%;
+    /* Gunakan properti hover/transition dari .btn-send utama */
+}
+
+/* --- Footer Styles --- */
+.footer {
+    background: rgba(0, 0, 0, 0.8);
+    color: #ddd;
+    padding: 50px 20px 20px;
+    margin-top: 40px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section h3 {
+    color: #2DC5A1;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #ddd;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #2DC5A1;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #0073CF 0%, #2DC5A1 100%);
+    color: white;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.disclaimer {
+    background: rgba(255, 243, 205, 0.1);
+    border: 1px solid rgba(255, 234, 167, 0.3);
+    color: #ddd;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 25px auto;
+    max-width: 900px;
+    font-size: 0.9rem;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.footer-bottom {
+    border-top: 1px solid #555;
+    padding-top: 20px;
+    text-align: center;
+}
+
+/* --- Mobile Responsive (@media query) --- */
+@media (max-width: 768px) {
+    /* Navbar */
+    .navbar {
+        padding: 0 16px; 
+    }
+
+    .nav-menu {
+        display: none; 
+    }
+    
+    .auth-section {
+        gap: 8px;
+    }
+
+    .btn-login, .btn-register {
+        padding: 8px 15px; 
+        font-size: 0.9rem;
+    }
+
+    /* Main Content & Search */
+    .main-container {
+        padding: 88px 16px 20px;
+    }
+
+    .search-filter-section {
+        padding: 20px; 
+    }
+
+    .search-bar {
+        flex-direction: column; 
+    }
+
+    .search-input {
+        min-width: 100%;
+    }
+    
+    .search-btn {
+        width: 100%; 
+    }
+
+    .filter-options {
+        grid-template-columns: 1fr; 
+    }
+    
+    .specialists-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .specialist-card {
+        padding: 20px; 
+    }
+
+    /* Specialist Profile Modal */
+    .profile-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .profile-avatar-large {
+        margin: 0 auto 20px;
+    }
+
+    .modal-body {
+        padding: 20px; /* Kurangi padding body modal */
+    }
+
+    /* Booking Forms in Modal */
+    .form-grid, .date-time-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .session-types {
+         grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+    }
+
+    .consultation-options {
+         grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); 
+    }
+    
+    /* Payment Modal (Re-confirming mobile styles) */
+    .modal-content.payment-modal-content {
+        margin: 20px auto;
+        max-width: 95%;
+        border-radius: 15px;
+    }
+    .payment-modal-content .modal-header {
+        padding: 20px;
+    }
+    .payment-modal-content .modal-body {
+        padding: 20px;
+    }
+    .payment-option {
+        padding: 18px 20px;
+    }
+    .total-payment-amount {
+        font-size: 2rem;
+    }
+    
+    /* Footer Mobile */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center; 
+    }
+    
+    .disclaimer {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+}
+
+        /* Quick Access Button */
+        .quick-access-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #0073CF 0%, #2DC5A1 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 115, 207, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 999;
+            text-decoration: none;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .quick-access-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 115, 207, 0.5);
+        }
+
+        .quick-access-btn i {
+            font-size: 1.2rem;
+        }
+
+        .quick-access-badge {
+            background: #F44336;
+            color: white;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        /* My Bookings Banner */
+        .my-bookings-banner {
+            background: linear-gradient(135deg, rgba(0, 115, 207, 0.1) 0%, rgba(45, 197, 161, 0.1) 100%);
+            border: 2px solid rgba(0, 115, 207, 0.3);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .banner-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .banner-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0073CF 0%, #2DC5A1 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .banner-text h3 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .banner-text p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .banner-action {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-view-bookings {
+            background: linear-gradient(135deg, #0073CF 0%, #2DC5A1 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-view-bookings:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 115, 207, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .quick-access-btn {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+
+            .my-bookings-banner {
+                padding: 15px 20px;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .banner-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .banner-action {
+                width: 100%;
+            }
+
+            .btn-view-bookings {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+.start-booking-btn {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+

@@ -1,0 +1,109 @@
+<header class="header">
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='{{ url_for('homepage') }}'">
+            <div class="logo-icon">
+                <i class="fas fa-heart-pulse"></i>
+            </div>
+            <h1>WeCare</h1>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="{{ url_for('homepage') }}" class="nav-link {% if request.endpoint == 'homepage' %}active{% endif %}">Home</a></li>
+            <li><a href="{{ url_for('chatbot') }}" class="nav-link {% if request.endpoint == 'chatbot' %}active{% endif %}">Chatbot</a></li>
+            <li><a href="{{ url_for('about') }}" class="nav-link {% if request.endpoint == 'about' %}active{% endif %}">Tentang Kami</a></li>
+            <li><a href="{{ url_for('seminar_page') }}" class="nav-link {% if request.endpoint == 'seminar_page' %}active{% endif %}">Seminar</a></li>
+            <li><a href="{{ url_for('komunitas') }}" class="nav-link {% if request.endpoint == 'komunitas' %}active{% endif %}">Komunitas</a></li>
+            <li><a href="{{ url_for('mood_tracker') }}" class="nav-link {% if request.endpoint == 'mood_tracker' %}active{% endif %}">Mood Tracker</a></li>
+            <li><a href="{{ url_for('konsultasi') }}" class="nav-link {% if request.endpoint == 'konsultasi' %}active{% endif %}">Konsultasi</a></li>
+            
+            <!-- Show My Bookings only if logged in -->
+            {% if session.get('user_id') %}
+            <li>
+                <a href="{{ url_for('my_bookings') }}" class="nav-link nav-link-highlight {% if request.endpoint == 'my_bookings' %}active{% endif %}">
+                    <i class="fas fa-calendar-check"></i>
+                    Jadwal Saya
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+        
+        <!-- Auth Buttons - Show based on login status -->
+        <div class="auth-buttons">
+            {% if session.get('user_id') %}
+                <!-- Logged In State -->
+                <div class="user-menu">
+                    <div class="user-info" onclick="toggleUserDropdown()">
+                        <i class="fas fa-user-circle"></i>
+                        <span>{{ session.get('full_name', 'User') }}</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="{{ url_for('profile') }}" class="dropdown-item">
+                            <i class="fas fa-user"></i>
+                            Profil Saya
+                        </a>
+                        <a href="{{ url_for('my_bookings') }}" class="dropdown-item">
+                            <i class="fas fa-calendar-check"></i>
+                            Jadwal Saya
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="{{ url_for('logout') }}" class="dropdown-item logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            {% else %}
+                <!-- Not Logged In State -->
+                <a href="{{ url_for('login') }}" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Masuk
+                </a>
+                <a href="{{ url_for('register') }}" class="btn-register">
+                    <i class="fas fa-user-plus"></i>
+                    Daftar
+                </a>
+            {% endif %}
+        </div>
+        
+        <div class="hamburger" onclick="toggleMenu()">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </nav>
+</header>
+
+<script>
+// Mobile menu toggle
+function toggleMenu() {
+    const navMenu = document.querySelector('.nav-menu');
+    const hamburger = document.querySelector('.hamburger');
+    navMenu.classList.toggle('active');
+    hamburger.classList.toggle('active');
+}
+
+// User dropdown toggle
+function toggleUserDropdown() {
+    const dropdown = document.getElementById('userDropdown');
+    dropdown.classList.toggle('active');
+}
+
+// Close menu when clicking links
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+        document.querySelector('.nav-menu').classList.remove('active');
+        document.querySelector('.hamburger').classList.remove('active');
+    });
+});
+
+// Close dropdown when clicking outside
+document.addEventListener('click', function(event) {
+    const userMenu = document.querySelector('.user-menu');
+    const dropdown = document.getElementById('userDropdown');
+    
+    if (dropdown && userMenu && !userMenu.contains(event.target)) {
+        dropdown.classList.remove('active');
+    }
+});
+</script>

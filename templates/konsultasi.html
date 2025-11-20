@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spesialis Kesehatan Mental - WeCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/spesialis.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+    <script src="/static/spesialis.js" defer></script>
+</head>
+<body>
+    
+    <!-- Include Navbar -->
+    {% include 'navbar.html' %}
+
+    <div class="main-container">
+        
+        {% if current_user %}
+        <div class="my-bookings-banner">
+            <div class="banner-content">
+                <div class="banner-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="banner-text">
+                    <h3>Kelola Jadwal Konsultasi</h3>
+                    <p>Lihat dan kelola semua jadwal konsultasi Anda dengan mudah</p>
+                </div>
+            </div>
+            <div class="banner-action">
+                <a href="/my-bookings" class="btn-view-bookings">
+                    <i class="fas fa-calendar-alt"></i>
+                    Lihat Jadwal Saya
+                </a>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="page-title">
+            <h1>Spesialis Kesehatan Mental</h1>
+            <p>Temukan psikolog, psikiater, dan konselor profesional terpercaya untuk mendukung perjalanan kesehatan mental Anda</p>
+        </div>
+
+        <div class="search-filter-section">
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Cari nama spesialis, bidang keahlian, atau lokasi..." id="searchInput">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i>
+                    Cari
+                </button>
+            </div>
+            
+            <div class="filter-options">
+                <div class="filter-group">
+                    <label class="filter-label">Bidang Spesialisasi</label>
+                    <select class="filter-select">
+                        <option value="">Semua Spesialisasi</option>
+                        <option value="psikolog">Psikolog</option>
+                        <option value="psikiater">Psikiater</option>
+                        <option value="konselor">Konselor</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">Pengalaman</label>
+                    <select class="filter-select">
+                        <option value="">Semua Pengalaman</option>
+                        <option value="1-3">1-3 Tahun</option>
+                        <option value="3-5">3-5 Tahun</option>
+                        <option value="5-10">5-10 Tahun</option>
+                        <option value="10+">10+ Tahun</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">Jenis Sesi</label>
+                    <select class="filter-select">
+                        <option value="">Semua Jenis</option>
+                        <option value="individual">Individual</option>
+                        <option value="couple">Couple</option>
+                        <option value="group">Group</option>
+                        <option value="family">Family</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">Harga</label>
+                    <select class="filter-select">
+                        <option value="">Semua Harga</option>
+                        <option value="0-150">< Rp 150.000</option>
+                        <option value="150-300">Rp 150.000 - 300.000</option>
+                        <option value="300+">Rp 300.000+</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="specialists-grid">
+            <div class="specialist-card" data-specialist="lisa-angellyn">
+                <div class="specialist-header">
+                    <div class="specialist-avatar">LA</div>
+                    <div class="specialist-info">
+                        <div class="specialist-name">Dr. Lisa Angellyn, M.Psi.</div>
+                        <div class="specialist-title">Psikolog Konseling</div>
+                        <div class="specialist-specialization">
+                            <span class="specialization-tag">Konseling Kesehatan Mental</span>
+                            <span class="specialization-tag">Terapi Kognitif</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="specialist-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">8+</div>
+                        <div class="stat-label">Tahun</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Pasien</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.9</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+                
+                <div class="pricing-section">
+                    <div class="price-note">Mulai dari</div>
+                    <div class="pricing-options">
+                        <div class="price-option">
+                            <div class="price-type">
+                                <i class="fas fa-phone"></i>
+                                <span>Call</span>
+                            </div>
+                            <div class="price-amount">Rp 120.000</div>
+                        </div>
+                        <div class="price-option">
+                            <div class="price-type">
+                                <i class="fas fa-video"></i>
+                                <span>Video</span>
+                            </div>
+                            <div class="price-amount">Rp 150.000</div>
+                        </div>
+                        <div class="price-option">
+                            <div class="price-type">
+                                <i class="fas fa-comments"></i>
+                                <span>Chat</span>
+                            </div>
+                            <div class="price-amount">Rp 100.000</div>
+                        </div>
+                        <div class="price-option">
+                            <div class="price-type">
+                                <i class="fas fa-handshake"></i>
+                                <span>Meet-up</span>
+                            </div>
+                            <div class="price-amount">Rp 180.000</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="specialist-actions">
+                    <button class="btn-book" onclick="showSpecialistProfile('lisa-angellyn')">
+                        <i class="fas fa-calendar-plus"></i>
+                        Pesan Sesi
+                    </button>
+                    <button class="btn-profile" onclick="showSpecialist('lisa-angellyn')">
+                        <i class="fas fa-user"></i>
+                        Lihat Profil
+                    </button>
+                </div>
+            </div>
+
+            <div class="specialist-card" data-specialist="rina-saraswati">
+                <div class="specialist-header">
+                    <div class="specialist-avatar">RS</div>
+                    <div class="specialist-info">
+                        <div class="specialist-name">Dr. Rina Saraswati, M.Psi.</div>
+                        <div class="specialist-title">Psikolog Klinis</div>
+                        <div class="specialist-specialization">
+                            <span class="specialization-tag">Psikologi Klinis</span>
+                            <span class="specialization-tag">Terapi Trauma</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="specialist-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">12+</div>
+                        <div class="stat-label">Tahun</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">750+</div>
+                        <div class="stat-label">Pasien</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.8</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+                
+                <div class="pricing-section">
+                    <div class="price-note">Mulai dari</div>
+                    <div class="pricing-options">
+                        <div class="price-option">
+                            <div class="price-type">
+                                <i class="fas fa-phone"></i>
+                                <span>Call</span>
+                            </div>
+                            <div class="price-amount">Rp 150.000</div>
+                        </div>
+                        <div class="price-option">
+                            <div class="price-type">
+                                <i class="fas fa-video"></i>
+                                <span>Video</span>
+                            </div>
+                            <div class="price-amount">Rp 180.000</div>
+                        </div>
+                        <div class="price-option">
+                            <div class="price-type">
+                                <i class="fas fa-comments"></i>
+                                <span>Chat</span>
+                            </div>
+                            <div class="price-amount">Rp 130.000</div>
+                        </div>
+                        <div class="price-option">
+                            <div class="price-type">
+                                <i class="fas fa-handshake"></i>
+                                <span>Meet-up</span>
+                            </div>
+                            <div class="price-amount">Rp 220.000</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="specialist-actions">
+                    <button class="btn-book" onclick="showSpecialistProfile('rina-saraswati')">
+                        <i class="fas fa-calendar-plus"></i>
+                        Pesan Sesi
+                    </button>
+                    <button class="btn-profile" onclick="showSpecialist('rina-saraswati')">
+                        <i class="fas fa-user"></i>
+                        Lihat Profil
+                    </button>
+                </div>
+            </div>
+
+            <div class="specialist-card" data-specialist="anton-wijaya">
+                <div class="specialist-header">
+                    <div class="specialist-avatar">AW</div>
+                    <div class="specialist-info">
+                        <div class="specialist-name">Bapak Anton Wijaya, S.Psi., CH.</div>
+                        <div class="specialist-title">Konseling Therapist</div>
+                        <div class="specialist-specialization">
+                            <span class="specialization-tag">Konseling Pernikahan</span>
+                            <span class="specialization-tag">Hypnotherapy</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="specialist-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">6+</div>
+                        <div class="stat-label">Tahun</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">400+</div>
+                        <div class="stat-label">Pasien</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.7</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+                
+                <div class="pricing-section">
+                    <div class="price-note">Mulai dari</div>
+                    <div class="pricing-options">
+                        <div class="price-option">
+                            <div class="price-type">
+                                <i class="fas fa-phone"></i>
+                                <span>Call</span>
+                            </div>
+                            <div class="price-amount">Rp 140.000</div>
+                        </div>
+                        <div class="price-option">
+                            <div class="price-type">
+                                <i class="fas fa-video"></i>
+                                <span>Video</span>
+                            </div>
+                            <div class="price-amount">Rp 200.000</div>
+                        </div>
+                        <div class="price-option">
+                            <div class="price-type">
+                                <i class="fas fa-comments"></i>
+                                <span>Chat</span>
+                            </div>
+                            <div class="price-amount">Rp 120.000</div>
+                        </div>
+                        <div class="price-option">
+                            <div class="price-type">
+                                <i class="fas fa-handshake"></i>
+                                <span>Meet-up</span>
+                            </div>
+                            <div class="price-amount">Rp 250.000</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="specialist-actions">
+                    <button class="btn-book" onclick="showSpecialistProfile('anton-wijaya')">
+                        <i class="fas fa-calendar-plus"></i>
+                        Pesan Sesi
+                    </button>
+                    <button class="btn-profile" onclick="showSpecialist('anton-wijaya')">
+                        <i class="fas fa-user"></i>
+                        Lihat Profil
+                    </button>
+                </div>
+            </div>
+
+            <div class="specialist-card" data-specialist="aria-permana">
+                <div class="specialist-header">
+                    <div class="specialist-avatar">AP</div>
+                    <div class="specialist-info">
+                        <div class="specialist-name">Dr. Aria Permana, Sp.KJ</div>
+                        <div class="specialist-title">Psikiater</div>
+                        <div class="specialist-specialization">
+                            <span class="specialization-tag">Psikiatri</span>
+                            <span class="specialization-tag">Farmasi Terapi</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="specialist-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Tahun</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Pasien</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.9</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+                
+                <div class="pricing-section">
+                    <div class="price-note">Mulai dari</div>
+                    <div class="pricing-options">
+                        <div class="price-option">
+                            <div class="price-type">
+                                <i class="fas fa-phone"></i>
+                                <span>Call</span>
+                            </div>
+                            <div class="price-amount">Rp 250.000</div>
+                        </div>
+                        <div class="price-option">
+                            <div class="price-type">
+                                <i class="fas fa-video"></i>
+                                <span>Video</span>
+                            </div>
+                            <div class="price-amount">Rp 300.000</div>
+                        </div>
+                        <div class="price-option">
+                            <div class="price-type">
+                                <i class="fas fa-comments"></i>
+                                <span>Chat</span>
+                            </div>
+                            <div class="price-amount">Rp 200.000</div>
+                        </div>
+                        <div class="price-option">
+                            <div class="price-type">
+                                <i class="fas fa-handshake"></i>
+                                <span>Meet-up</span>
+                            </div>
+                            <div class="price-amount">Rp 350.000</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="specialist-actions">
+                    <button class="btn-book" onclick="showSpecialistProfile('aria-permana')">
+                        <i class="fas fa-calendar-plus"></i>
+                        Pesan Sesi
+                    </button>
+                    <button class="btn-profile" onclick="showSpecialist('aria-permana')">
+                        <i class="fas fa-user"></i>
+                        Lihat Profil
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Profil Spesialis</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modalBody">
+                </div>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal">
+        <div class="modal-content payment-modal">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-credit-card"></i>
+                    Pembayaran Konsultasi
+                </h2>
+                <span class="close" onclick="closePaymentModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="paymentModalBody">
+                </div>
+        </div>
+    </div>
+
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+                <h2 class="modal-title">
+                    <i class="fas fa-check-circle"></i>
+                    Booking Berhasil
+                </h2>
+                <span class="close" onclick="closeConfirmationModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="confirmationModalBody">
+                </div>
+        </div>
+    </div>
+
+    
+    <!-- Include Footer -->
+    <div>
+        {% include 'footer.html' %}
+    </div>
+
+</body>
+</html>

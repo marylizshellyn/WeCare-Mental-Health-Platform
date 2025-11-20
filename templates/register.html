@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - WeCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Left Side - Branding -->
+        <div class="auth-branding">
+            <div class="branding-content">
+                <div class="logo-large">
+                    <i class="fas fa-heart-pulse"></i>
+                </div>
+                <h1>WeCare</h1>
+                <p class="tagline">Your Mental Health Companion</p>
+                <div class="features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Konsultasi dengan Profesional</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>AI Chatbot 24/7</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Mood Tracker & Analytics</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Komunitas Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Register Form -->
+        <div class="auth-form-container">
+            <div class="auth-form-wrapper">
+                <div class="form-header">
+                    <h2>Bergabung dengan WeCare</h2>
+                    <p>Mulai perjalanan kesehatan mental Anda bersama kami</p>
+                </div>
+
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}" id="flashMessage">
+                                <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-circle' }}"></i>
+                                <span>{{ message }}</span>
+                                <button class="alert-close" onclick="closeAlert()">&times;</button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <!-- Register Form -->
+                <form id="registerForm" method="POST" action="/register">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user"></i>
+                            Nama Lengkap
+                        </label>
+                        <input 
+                            type="text" 
+                            name="full_name" 
+                            id="fullName" 
+                            class="form-control" 
+                            placeholder="John Doe"
+                            required
+                        >
+                        <span class="error-message" id="fullNameError"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-at"></i>
+                                Username
+                            </label>
+                            <input 
+                                type="text" 
+                                name="username" 
+                                id="username" 
+                                class="form-control" 
+                                placeholder="johndoe"
+                                required
+                            >
+                            <span class="error-message" id="usernameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-envelope"></i>
+                                Email
+                            </label>
+                            <input 
+                                type="email" 
+                                name="email" 
+                                id="email" 
+                                class="form-control" 
+                                placeholder="john@email.com"
+                                required
+                            >
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-phone"></i>
+                                Nomor HP
+                            </label>
+                            <input 
+                                type="tel" 
+                                name="phone" 
+                                id="phone" 
+                                class="form-control" 
+                                placeholder="08123456789"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-briefcase"></i>
+                                Profesi
+                            </label>
+                            <input 
+                                type="text" 
+                                name="profession" 
+                                id="profession" 
+                                class="form-control" 
+                                placeholder="Mahasiswa, Pekerja, dll"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <div class="password-input-wrapper">
+                            <input 
+                                type="password" 
+                                name="password" 
+                                id="password" 
+                                class="form-control" 
+                                placeholder="Minimal 8 karakter"
+                                required
+                            >
+                            <button type="button" class="toggle-password" onclick="togglePassword('password')">
+                                <i class="fas fa-eye" id="toggleIconPassword"></i>
+                            </button>
+                        </div>
+                        <span class="error-message" id="passwordError"></span>
+                        
+                        <!-- Password Strength Indicator -->
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                            <div class="strength-text" id="strengthText">Kekuatan password</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-lock"></i>
+                            Konfirmasi Password
+                        </label>
+                        <div class="password-input-wrapper">
+                            <input 
+                                type="password" 
+                                name="confirm_password" 
+                                id="confirmPassword" 
+                                class="form-control" 
+                                placeholder="Ketik ulang password"
+                                required
+                            >
+                            <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">
+                                <i class="fas fa-eye" id="toggleIconConfirmPassword"></i>
+                            </button>
+                        </div>
+                        <span class="error-message" id="confirmPasswordError"></span>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" name="terms" id="terms" required>
+                            <span class="checkmark"></span>
+                            Saya setuju dengan <a href="#" class="link-text">Syarat & Ketentuan</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        <span class="btn-text">Daftar Sekarang</span>
+                        <span class="btn-loader" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Memproses...
+                        </span>
+                    </button>
+                </form>
+
+                <!-- Social Login -->
+                <div class="divider">
+                    <span>atau daftar dengan</span>
+                </div>
+
+                <div class="social-login">
+                    <button class="social-btn google">
+                        <i class="fab fa-google"></i>
+                        Google
+                    </button>
+                    <button class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        Facebook
+                    </button>
+                </div>
+
+                <!-- Login Link -->
+                <div class="form-footer">
+                    <p>Sudah punya akun? <a href="/login" class="link-primary">Login Sekarang</a></p>
+                </div>
+
+                <!-- Back to Home -->
+                <div class="back-home">
+                    <a href="/" class="link-text">
+                        <i class="fas fa-arrow-left"></i>
+                        Kembali ke Beranda
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='auth.js') }}"></script>
+    <script>
+        // Auto-close alerts
+        function closeAlert() {
+            const alert = document.getElementById('flashMessage');
+            if (alert) {
+                alert.style.display = 'none';
+            }
+        }
+
+        // Auto close after 5 seconds
+        setTimeout(() => {
+            const alert = document.getElementById('flashMessage');
+            if (alert) {
+                alert.style.opacity = '0';
+                setTimeout(() => alert.style.display = 'none', 300);
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

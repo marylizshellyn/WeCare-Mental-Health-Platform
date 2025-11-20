@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - WeCare</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/about.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+</head>
+</head>
+<body>
+    <!-- Include Navbar -->
+    {% include 'navbar.html' %}
+
+    <!-- Main Container -->
+    <div class="main-container">
+        
+        <!-- Hero Section -->
+        <div class="page-title">
+            <h1>Tentang WeCare</h1>
+            <p>Platform AI Kesehatan Mental Terpercaya yang Mendengarkan, Memahami, dan Mendukung Perjalanan Kesehatan Mental Anda</p>
+            <span class="badge">Tersedia 24/7</span>
+        </div>
+
+        <!-- Mission & Vision -->
+        <div class="about-card">
+            <div class="mission-vision">
+                <div class="mission-item">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Misi Kami</h3>
+                    <p>Menyediakan akses kesehatan mental yang mudah, terjangkau, dan berkualitas untuk semua orang melalui teknologi AI yang empati dan dukungan profesional yang kompeten.</p>
+                </div>
+                <div class="mission-item">
+                    <i class="fas fa-eye"></i>
+                    <h3>Visi Kami</h3>
+                    <p>Menjadi platform kesehatan mental terdepan di Indonesia yang menghilangkan stigma dan memberikan dukungan mental health untuk kehidupan yang lebih bahagia.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <div class="team-section">
+            <div class="section-header">
+                <h2>Tim WeCare</h2>
+                <p>Bertemu dengan tim profesional yang berdedikasi untuk kesehatan mental Anda</p>
+            </div>
+
+            {% if team_members %}
+            <div class="team-grid">
+                {% for member in team_members %}
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <i class="{{ member.icon }}" aria-hidden="true"></i>
+                    </div>
+                    <div class="member-name">{{ member.name }}</div>
+                    <div class="member-role">{{ member.role }}</div>
+                    <div class="member-contact">📱 {{ member.phone }}</div>
+                    {% if member.whatsapp %}
+                    <a href="https://wa.me/{{ member.whatsapp|replace('-', '')|replace(' ', '') }}" 
+                       class="contact-btn" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       aria-label="Hubungi {{ member.name }} via WhatsApp">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> Hubungi
+                    </a>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-users" aria-hidden="true"></i>
+                <p>Data tim sedang dimuat...</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- WhatsApp Community Section -->
+        {% if company_info and company_info.whatsapp_group %}
+        <div class="whatsapp-section">
+            <h3><i class="fab fa-whatsapp"></i> Bergabung dengan Komunitas WeCare</h3>
+            <p>Temukan dukungan, berbagi pengalaman, dan terhubung dengan ribuan orang yang peduli dengan kesehatan mental. Grup WhatsApp kami aktif 24/7 dengan moderator profesional.</p>
+            <a href="{{ company_info.whatsapp_group }}" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-whatsapp"></i> Gabung Sekarang
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- Values Section -->
+        <div class="values-section">
+            <div class="section-header">
+                <h2>Nilai-Nilai Kami</h2>
+                <p>Prinsip yang memandu setiap langkah WeCare dalam melayani Anda</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-item">
+                    <i class="fas fa-shield-heart"></i>
+                    <h4>Keamanan & Privasi</h4>
+                    <p>Data dan privasi Anda adalah prioritas utama dengan enkripsi tingkat medis</p>
+                </div>
+
+                <div class="value-item">
+                    <i class="fas fa-hands-helping"></i>
+                    <h4>Empati & Kepedulian</h4>
+                    <p>Kami memahami setiap perjalanan mental health adalah unik dan personal</p>
+                </div>
+
+                <div class="value-item">
+                    <i class="fas fa-medal"></i>
+                    <h4>Profesionalisme</h4>
+                    <p>Tim psikolog dan psikiater bersertifikat dengan pengalaman terpercaya</p>
+                </div>
+
+                <div class="value-item">
+                    <i class="fas fa-clock"></i>
+                    <h4>Aksesibilitas 24/7</h4>
+                    <p>Dukungan mental health tersedia kapan saja Anda membutuhkannya</p>
+                </div>
+
+                <div class="value-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <h4>Inovasi Berkelanjutan</h4>
+                    <p>Terus mengembangkan teknologi AI untuk pelayanan yang lebih baik</p>
+                </div>
+
+                <div class="value-item">
+                    <i class="fas fa-heart-circle"></i>
+                    <h4>Kesejahteraan Holistik</h4>
+                    <p>Pendekatan menyeluruh untuk kesehatan mental, emosi, dan spiritual</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Include Footer -->
+    {% include 'footer.html' %}
+</body>
+</html>

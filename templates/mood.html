@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeCare - Mood Tracker & Goals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/brands.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='mood.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='mood.js') }}" defer></script>
+</head>
+<body>
+    <!-- Include Navbar -->
+    {% include 'navbar.html' %}
+
+    <div class="container">
+        <!-- Page Header -->
+        <div class="text">
+            <h1><i class=""></i> Mood Tracker & Goals</h1>
+            <p>Kenali emosimu, capai tujuanmu, jaga kesehatan mentalmu</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('mood')">
+                <i class="fas fa-smile"></i> Catat Mood
+            </button>
+            <button class="tab-btn" onclick="switchTab('calendar')">
+                <i class="fas fa-calendar"></i> Calendar
+            </button>
+            <button class="tab-btn" onclick="switchTab('goals')">
+                <i class="fas fa-bullseye"></i> Goals
+            </button>
+            <button class="tab-btn" onclick="switchTab('reports')">
+                <i class="fas fa-chart-line"></i> Laporan
+            </button>
+        </div>
+
+        <!-- Quote Display -->
+        <div class="quote-display" id="quoteDisplay">
+            <i class="fas fa-quote-left"></i>
+            <p id="quoteText"></p>
+            <div class="suggestions" id="suggestionsBox" style="display: none;">
+                <h4>Saran Aktivitas:</h4>
+                <ul id="suggestionsList"></ul>
+            </div>
+        </div>
+
+        <!-- Mood Entry Tab -->
+        <div class="tab-content active" id="moodTab">
+            <div class="mood-entry">
+                <h2 class="section-title">Bagaimana Perasaanmu Hari Ini?</h2>
+
+                <!-- Mood Selector -->
+                <div class="mood-selector">
+                    <div class="mood-option" data-mood="happy" onclick="selectMood('happy')">
+                        <i class="fas fa-smile-beam" style="color: #ffd700;"></i>
+                        <span>Senang</span>
+                    </div>
+                    <div class="mood-option" data-mood="sad" onclick="selectMood('sad')">
+                        <i class="fas fa-sad-tear" style="color: #4a90e2;"></i>
+                        <span>Sedih</span>
+                    </div>
+                    <div class="mood-option" data-mood="anxious" onclick="selectMood('anxious')">
+                        <i class="fas fa-dizzy" style="color: #ff6b6b;"></i>
+                        <span>Cemas</span>
+                    </div>
+                    <div class="mood-option" data-mood="angry" onclick="selectMood('angry')">
+                        <i class="fas fa-angry" style="color: #e74c3c;"></i>
+                        <span>Marah</span>
+                    </div>
+                    <div class="mood-option" data-mood="neutral" onclick="selectMood('neutral')">
+                        <i class="fas fa-meh" style="color: #95a5a6;"></i>
+                        <span>Netral</span>
+                    </div>
+                    <div class="mood-option" data-mood="tired" onclick="selectMood('tired')">
+                        <i class="fas fa-tired" style="color: #9b59b6;"></i>
+                        <span>Lelah</span>
+                    </div>
+                </div>
+
+                <!-- Intensity Slider -->
+                <div class="intensity-section">
+                    <label>Seberapa Kuat? <span id="intensityLabel">(5/10)</span></label>
+                    <input type="range" min="1" max="10" value="5" class="intensity-slider" id="intensitySlider"
+                        oninput="updateIntensity(this.value)">
+                    <div class="intensity-value" id="intensityValue">5/10</div>
+                </div>
+
+                <!-- Activity Tags -->
+                <div class="activity-section">
+                    <label>Apa yang kamu lakukan?</label>
+                    <div class="activity-tags">
+                        <div class="activity-tag" onclick="toggleActivity(this, 'belajar')">📚 Belajar</div>
+                        <div class="activity-tag" onclick="toggleActivity(this, 'kerja')">💼 Kerja</div>
+                        <div class="activity-tag" onclick="toggleActivity(this, 'olahraga')">🏃 Olahraga</div>
+                        <div class="activity-tag" onclick="toggleActivity(this, 'nongkrong')">☕ Nongkrong</div>
+                        <div class="activity-tag" onclick="toggleActivity(this, 'istirahat')">😴 Istirahat</div>
+                        <div class="activity-tag" onclick="toggleActivity(this, 'hobi')">🎨 Hobi</div>
+                        <div class="activity-tag" onclick="toggleActivity(this, 'keluarga')">👨‍👩‍👧 Keluarga</div>
+                        <div class="activity-tag" onclick="toggleActivity(this, 'gaming')">🎮 Gaming</div>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="notes-section">
+                    <label>Catatan (Opsional)</label>
+                    <textarea id="moodNotes"
+                        placeholder="Tulis apa yang kamu rasakan atau apa yang terjadi hari ini..."></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button class="submit-btn" onclick="submitMood()">
+                    <i class="fas fa-save"></i> Simpan Mood
+                </button>
+            </div>
+        </div>
+
+        <!-- Calendar Tab -->
+        <div class="tab-content" id="calendarTab">
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <h2 class="section-title" id="calendarTitle">Calendar</h2>
+                    <div class="calendar-nav">
+                        <button onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <button onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar will be generated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Goals Tab -->
+        <div class="tab-content" id="goalsTab">
+            <div class="goals-container">
+                <h2 class="section-title">Goals & Target</h2>
+
+                <!-- Goal Form -->
+                <div class="goal-form">
+                    <h3>Tambah Goal Baru</h3>
+                    <div class="form-group">
+                        <label>Judul Goal</label>
+                        <input type="text" id="goalTitle" placeholder="Contoh: Olahraga rutin 3x seminggu">
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi</label>
+                        <input type="text" id="goalDescription" placeholder="Jelaskan goal-mu lebih detail">
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <select id="goalCategory">
+                            <option value="personal">Personal</option>
+                            <option value="health">Kesehatan</option>
+                            <option value="education">Pendidikan</option>
+                            <option value="career">Karir</option>
+                            <option value="social">Sosial</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Target Tanggal</label>
+                        <input type="date" id="goalDate">
+                    </div>
+                    <button class="submit-btn" onclick="addGoal()">
+                        <i class="fas fa-plus"></i> Tambah Goal
+                    </button>
+                </div>
+
+                <!-- Goals List -->
+                <div class="goals-list" id="goalsList">
+                    <!-- Goals will be displayed here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div class="tab-content" id="reportsTab">
+            <div class="reports-container">
+                <h2 class="section-title">Laporan & Insights</h2>
+
+                <!-- Report Cards -->
+                <div class="report-cards" id="reportCards">
+                    <!-- Report cards will be generated here -->
+                </div>
+
+                <!-- Chart Container -->
+                <div class="chart-container">
+                    <h3>Distribusi Mood (7 Hari Terakhir)</h3>
+                    <canvas id="moodChart" width="400" height="200"></canvas>
+                </div>
+
+                <!-- Insights Box -->
+                <div class="insights-box" id="insightsBox">
+                    <!-- Insights will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Include Footer -->
+    <div>
+        {% include 'footer.html' %}
+    </div>
+</body>
+
+</html>

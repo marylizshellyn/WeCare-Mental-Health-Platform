@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Konsultasi Saya - WeCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='konseling.css') }}">
+    <script src="{{ url_for('static', filename='konseling.js') }}" defer></script>
+</head>
+<body>
+    
+    <!-- Include Navbar -->
+    {% include 'navbar.html' %}
+
+    <div class="main-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-content">
+                <div class="header-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="header-text">
+                    <h1>Jadwal Konsultasi Saya</h1>
+                    <p>Kelola dan pantau jadwal konsultasi kesehatan mental Anda</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="tab-btn active" data-status="all" onclick="filterBookings('all')">
+                <i class="fas fa-list"></i>
+                Semua Jadwal
+            </button>
+            <button class="tab-btn" data-status="pending" onclick="filterBookings('pending')">
+                <i class="fas fa-clock"></i>
+                Menunggu Pembayaran
+            </button>
+            <button class="tab-btn" data-status="confirmed" onclick="filterBookings('confirmed')">
+                <i class="fas fa-check-circle"></i>
+                Terkonfirmasi
+            </button>
+            <button class="tab-btn" data-status="completed" onclick="filterBookings('completed')">
+                <i class="fas fa-check-double"></i>
+                Selesai
+            </button>
+            <button class="tab-btn" data-status="cancelled" onclick="filterBookings('cancelled')">
+                <i class="fas fa-times-circle"></i>
+                Dibatalkan
+            </button>
+        </div>
+
+        <!-- Bookings List -->
+        <div class="bookings-container" id="bookingsContainer">
+            <!-- Loading state -->
+            <div class="loading-state" id="loadingState">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Memuat jadwal...</p>
+            </div>
+
+            <!-- Empty state -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="fas fa-calendar-times"></i>
+                <h3>Belum Ada Jadwal</h3>
+                <p>Anda belum memiliki jadwal konsultasi</p>
+                <a href="/konsultasi" class="btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Buat Jadwal Baru
+                </a>
+            </div>
+
+            <!-- Bookings Grid -->
+            <div class="bookings-grid" id="bookingsGrid" style="display: none;">
+                <!-- Booking cards will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Detail Konsultasi</h2>
+                <span class="close" onclick="closeDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="detailModalBody">
+                <!-- Detail will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancel Confirmation Modal -->
+    <div id="cancelModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);">
+                <h2 class="modal-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Batalkan Jadwal
+                </h2>
+                <span class="close" onclick="closeCancelModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 20px; color: #666;">
+                    Apakah Anda yakin ingin membatalkan jadwal konsultasi ini? Tindakan ini tidak dapat dibatalkan.
+                </p>
+                <div class="modal-actions">
+                    <button class="btn-cancel" onclick="closeCancelModal()">
+                        <i class="fas fa-times"></i>
+                        Tidak
+                    </button>
+                    <button class="btn-confirm-cancel" onclick="confirmCancelBooking()">
+                        <i class="fas fa-check"></i>
+                        Ya, Batalkan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include Footer -->
+    {% include 'footer.html' %}
+
+</body>
+</html>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komunitas - WeCare Mental Health</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/static/komunitas.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+    <script src="/static/komunitas.js" defer></script>
+</head>
+<body>
+    <!-- Include Navbar -->
+    <div>
+        {% include 'navbar.html' %}
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Page Title -->
+        <div class="page-title">
+            <h1>Komunitas WeCare</h1>
+            <p>Safe space untuk berbagi, mendukung, dan tumbuh bersama</p>
+        </div>
+
+        <!-- Community Stats -->
+        <div class="community-stats section">
+            <div class="stat-card">
+                <div class="stat-number">2,450</div>
+                <div class="stat-label">Anggota Aktif</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">156</div>
+                <div class="stat-label">Diskusi Hari Ini</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">89</div>
+                <div class="stat-label">Mood Dibagikan</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Grup WhatsApp</div>
+            </div>
+        </div>
+
+        <!-- Support Guidelines -->
+        <div class="guidelines-section section">
+            <h3><i class="fas fa-shield-alt"></i> Pedoman Komunitas</h3>
+            <p>Mari bersama menciptakan lingkungan yang aman dan mendukung untuk semua</p>
+            <div class="guidelines-list">
+                <div class="guideline-item">
+                    <i class="fas fa-heart"></i>
+                    <h5>Saling Menghormati</h5>
+                </div>
+                <div class="guideline-item">
+                    <i class="fas fa-user-shield"></i>
+                    <h5>Jaga Privasi</h5>
+                </div>
+                <div class="guideline-item">
+                    <i class="fas fa-hands-helping"></i>
+                    <h5>Berikan Dukungan</h5>
+                </div>
+                <div class="guideline-item">
+                    <i class="fas fa-ban"></i>
+                    <h5>No Judgement Zone</h5>
+                </div>
+            </div>
+        </div>
+
+        <!-- Forum Categories -->
+        <div class="forum-categories section">
+            <div class="section-header">
+                <h2><i class="fas fa-comments"></i> Forum Diskusi</h2>
+                <p>Bergabunglah dalam diskusi yang bermakna dengan sesama anggota komunitas</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" onclick="openCategory('stress')">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #FF6B6B;">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div>
+                            <div class="category-title">Stress & Burnout</div>
+                            <div class="category-description">Tempat berbagi pengalaman tentang stress dan cara mengatasinya</div>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="openCategory('depression')">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #4ECDC4;">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div>
+                            <div class="category-title">Depresi & Mood</div>
+                            <div class="category-description">Support group untuk yang mengalami depresi dan gangguan mood</div>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="openCategory('anxiety')">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #45B7D1;">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div>
+                            <div class="category-title">Kecemasan & Anxiety</div>
+                            <div class="category-description">Komunitas untuk mengatasi kecemasan dan serangan panik</div>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="openCategory('relationships')">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #96CEB4;">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div>
+                            <div class="category-title">Hubungan & Keluarga</div>
+                            <div class="category-description">Diskusi tentang hubungan interpersonal dan keluarga</div>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="openCategory('growth')">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #FECA57;">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div>
+                            <div class="category-title">Self-Growth & Motivasi</div>
+                            <div class="category-description">Berbagi tips pengembangan diri dan motivasi</div>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="openCategory('sharing')">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #9B59B6;">
+                            <i class="fas fa-comment-dots"></i>
+                        </div>
+                        <div>
+                            <div class="category-title">Sharing & Curhat</div>
+                            <div class="category-description">Ruang aman untuk curhat tanpa judgement</div>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mood Sharing Section -->
+        <div class="mood-section section">
+            <div class="section-header">
+                <h2><i class="fas fa-smile"></i> Berbagi Mood</h2>
+                <p>Bagikan perasaan Anda hari ini dan dapatkan dukungan dari komunitas</p>
+            </div>
+
+            <!-- Mood Share Form -->
+            <div class="mood-share-form">
+                <h4>Bagaimana perasaan Anda hari ini?</h4>
+                <div class="mood-selector">
+                    <button class="mood-btn" data-mood="happy">
+                        <i class="fas fa-smile"></i> Senang
+                    </button>
+                    <button class="mood-btn" data-mood="sad">
+                        <i class="fas fa-frown"></i> Sedih
+                    </button>
+                    <button class="mood-btn" data-mood="anxious">
+                        <i class="fas fa-dizzy"></i> Cemas
+                    </button>
+                    <button class="mood-btn" data-mood="angry">
+                        <i class="fas fa-angry"></i> Marah
+                    </button>
+                    <button class="mood-btn" data-mood="excited">
+                        <i class="fas fa-grin-beam"></i> Bersemangat
+                    </button>
+                    <button class="mood-btn" data-mood="calm">
+                        <i class="fas fa-leaf"></i> Tenang
+                    </button>
+                </div>
+
+                <div class="mood-level">
+                    <label>Tingkat intensitas: <span id="mood-level-display">5</span>/10</label>
+                    <input type="range" class="mood-slider" id="mood-level" min="1" max="10" value="5">
+                </div>
+
+                <textarea class="mood-textarea" placeholder="Ceritakan lebih detail tentang perasaan Anda saat ini... (opsional)" maxlength="500"></textarea>
+
+                <div class="mood-options">
+                    <div class="anonymous-toggle">
+                        <input type="checkbox" id="anonymous-mood">
+                        <label for="anonymous-mood">Bagikan secara anonim</label>
+                    </div>
+                    <button class="share-mood-btn" onclick="shareMood()">
+                        <i class="fas fa-share"></i> Bagikan Mood
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mood Feed -->
+            <div class="mood-feed">
+                <div class="mood-card happy">
+                    <div class="mood-header">
+                        <div class="mood-user">
+                            <div class="mood-avatar">S</div>
+                            <div>
+                                <strong>Sarah</strong>
+                                <div class="mood-meta">
+                                    <i class="fas fa-smile"></i> Senang (8/10) • 2 jam yang lalu
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mood-content">
+                        Hari ini berhasil menyelesaikan tugas yang sudah tertunda lama! Rasanya lega banget dan bangga sama diri sendiri. Terima kasih untuk semua dukungan teman-teman di sini 💚
+                    </div>
+                    <div class="mood-actions">
+                        <button class="reaction-btn" onclick="reactToMood(1, 'support')">
+                            <i class="fas fa-heart"></i> Dukung (12)
+                        </button>
+                        <button class="reaction-btn" onclick="reactToMood(1, 'celebrate')">
+                            <i class="fas fa-tada"></i> Rayakan (8)
+                        </button>
+                        <button class="reaction-btn" onclick="openSupportMessage(1)">
+                            <i class="fas fa-comment"></i> Kirim Pesan
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mood-card anxious">
+                    <div class="mood-header">
+                        <div class="mood-user">
+                            <div class="mood-avatar">?</div>
+                            <div>
+                                <strong>Anonymous</strong>
+                                <div class="mood-meta">
+                                    <i class="fas fa-dizzy"></i> Cemas (7/10) • 4 jam yang lalu
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mood-content">
+                        Besok ada presentasi penting dan aku sudah mulai overthinking dari sekarang. Tidur jadi susah dan terus kepikiran hal-hal yang mungkin salah...
+                    </div>
+                    <div class="mood-actions">
+                        <button class="reaction-btn" onclick="reactToMood(2, 'support')">
+                            <i class="fas fa-heart"></i> Dukung (15)
+                        </button>
+                        <button class="reaction-btn" onclick="reactToMood(2, 'calm')">
+                            <i class="fas fa-leaf"></i> Tenangkan (6)
+                        </button>
+                        <button class="reaction-btn" onclick="openSupportMessage(2)">
+                            <i class="fas fa-comment"></i> Kirim Pesan
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mood-card sad">
+                    <div class="mood-header">
+                        <div class="mood-user">
+                            <div class="mood-avatar">R</div>
+                            <div>
+                                <strong>Rini</strong>
+                                <div class="mood-meta">
+                                    <i class="fas fa-frown"></i> Sedih (6/10) • 6 jam yang lalu
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mood-content">
+                        Hari yang berat hari ini. Merasa sendirian padahal dikelilingi banyak orang. Mungkin butuh waktu untuk healing...
+                    </div>
+                    <div class="mood-actions">
+                        <button class="reaction-btn" onclick="reactToMood(3, 'support')">
+                            <i class="fas fa-heart"></i> Dukung (23)
+                        </button>
+                        <button class="reaction-btn" onclick="reactToMood(3, 'hug')">
+                            <i class="fas fa-hands"></i> Peluk (11)
+                        </button>
+                        <button class="reaction-btn" onclick="openSupportMessage(3)">
+                            <i class="fas fa-comment"></i> Kirim Pesan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WhatsApp Community Groups -->
+        <div class="whatsapp-groups-section section">
+            <div class="section-header">
+                <h2><i class="fab fa-whatsapp"></i> Grup WhatsApp Komunitas</h2>
+                <p>Bergabunglah dengan grup WhatsApp sesuai minat dan kebutuhan Anda untuk dukungan real-time</p>
+            </div>
+            <div class="whatsapp-groups-grid">
+                <div class="whatsapp-group-card">
+                    <div class="whatsapp-group-header">
+                        <div class="whatsapp-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="group-info">
+                            <h4>Support Circle - Anxiety</h4>
+                            <div class="group-category">Anxiety Support</div>
+                        </div>
+                    </div>
+                    <div class="group-description">
+                        Grup WhatsApp untuk saling support dalam mengatasi anxiety dan panic attack. Sharing pengalaman, teknik coping, dan dukungan 24/7.
+                    </div>
+                    <div class="group-footer">
+                        <div class="group-stats">
+                            <i class="fas fa-users"></i> 234/256 anggota
+                        </div>
+                        <a href="https://chat.whatsapp.com/anxiety-support" class="join-whatsapp-btn" onclick="joinWhatsAppGroup(1, event)">
+                            <i class="fab fa-whatsapp"></i> Join WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="whatsapp-group-card">
+                    <div class="whatsapp-group-header">
+                        <div class="whatsapp-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="group-info">
+                            <h4>Self-Love Journey</h4>
+                            <div class="group-category">Self-Love</div>
+                        </div>
+                    </div>
+                    <div class="group-description">
+                        Komunitas WhatsApp untuk belajar mencintai diri sendiri. Daily affirmations, self-care tips, dan motivasi positif setiap hari.
+                    </div>
+                    <div class="group-footer">
+                        <div class="group-stats">
+                            <i class="fas fa-users"></i> 189/200 anggota
+                        </div>
+                        <a href="https://chat.whatsapp.com/self-love-journey" class="join-whatsapp-btn" onclick="joinWhatsAppGroup(2, event)">
+                            <i class="fab fa-whatsapp"></i> Join WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="whatsapp-group-card">
+                    <div class="whatsapp-group-header">
+                        <div class="whatsapp-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="group-info">
+                            <h4>Working Professionals Mental Health</h4>
+                            <div class="group-category">Workplace</div>
+                        </div>
+                    </div>
+                    <div class="group-description">
+                        Grup khusus untuk pekerja yang mengalami stress di tempat kerja. Tips work-life balance, career guidance, dan peer support.
+                    </div>
+                    <div class="group-footer">
+                        <div class="group-stats">
+                            <i class="fas fa-users"></i> 156/180 anggota
+                        </div>
+                        <a href="https://chat.whatsapp.com/workplace-support" class="join-whatsapp-btn" onclick="joinWhatsAppGroup(3, event)">
+                            <i class="fab fa-whatsapp"></i> Join WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="whatsapp-group-card">
+                    <div class="whatsapp-group-header">
+                        <div class="whatsapp-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="group-info">
+                            <h4>Mindful Living Community</h4>
+                            <div class="group-category">Mindfulness</div>
+                        </div>
+                    </div>
+                    <div class="group-description">
+                        Praktik mindfulness dan hidup berkesadaran bersama. Daily meditation reminders, breathing exercises, dan mindful activities.
+                    </div>
+                    <div class="group-footer">
+                        <div class="group-stats">
+                            <i class="fas fa-users"></i> 143/150 anggota
+                        </div>
+                        <a href="https://chat.whatsapp.com/mindful-living" class="join-whatsapp-btn" onclick="joinWhatsAppGroup(4, event)">
+                            <i class="fab fa-whatsapp"></i> Join WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="whatsapp-group-card">
+                    <div class="whatsapp-group-header">
+                        <div class="whatsapp-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="group-info">
+                            <h4>Depression Support Network</h4>
+                            <div class="group-category">Depression</div>
+                        </div>
+                    </div>
+                    <div class="group-description">
+                        Safe space untuk yang mengalami depresi. Peer support, recovery stories, professional guidance, dan support 24/7 dari sesama survivor.
+                    </div>
+                    <div class="group-footer">
+                        <div class="group-stats">
+                            <i class="fas fa-users"></i> 98/120 anggota
+                        </div>
+                        <a href="https://chat.whatsapp.com/depression-support" class="join-whatsapp-btn" onclick="joinWhatsAppGroup(5, event)">
+                            <i class="fab fa-whatsapp"></i> Join WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="whatsapp-group-card">
+                    <div class="whatsapp-group-header">
+                        <div class="whatsapp-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="group-info">
+                            <h4>Young Adults Mental Health</h4>
+                            <div class="group-category">Youth (18-25)</div>
+                        </div>
+                    </div>
+                    <div class="group-description">
+                        Komunitas untuk dewasa muda (18-25 tahun) yang menghadapi tantangan mental health. Relatable stories, age-appropriate support, dan peer mentoring.
+                    </div>
+                    <div class="group-footer">
+                        <div class="group-stats">
+                            <i class="fas fa-users"></i> 167/200 anggota
+                        </div>
+                        <a href="https://chat.whatsapp.com/young-adults-mh" class="join-whatsapp-btn" onclick="joinWhatsAppGroup(6, event)">
+                            <i class="fab fa-whatsapp"></i> Join WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="activity-section section">
+            <div class="section-header">
+                <h2><i class="fas fa-bell"></i> Aktivitas Terbaru</h2>
+                <p>Lihat update terbaru dari komunitas WeCare</p>
+            </div>
+            <div class="activity-feed">
+                <div class="activity-item">
+                    <div class="activity-avatar">D</div>
+                    <div class="activity-content">
+                        <h5>Dani memulai diskusi baru di forum Stress & Burnout</h5>
+                        <div class="activity-text">"Tips mengatasi burnout untuk freelancer - sharing pengalaman pribadi"</div>
+                        <div class="activity-meta">
+                            <i class="fas fa-clock"></i> 15 menit yang lalu • 
+                            <i class="fas fa-comment"></i> 3 balasan
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-avatar">M</div>
+                    <div class="activity-content">
+                        <h5>Maya bergabung dengan grup WhatsApp Self-Love Journey</h5>
+                        <div class="activity-text">Selamat datang! Mari bersama-sama belajar mencintai diri sendiri</div>
+                        <div class="activity-meta">
+                            <i class="fas fa-clock"></i> 32 menit yang lalu • 
+                            <i class="fab fa-whatsapp"></i> WhatsApp Group
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-avatar">?</div>
+                    <div class="activity-content">
+                        <h5>Anonymous berbagi mood positif</h5>
+                        <div class="activity-text">"Akhirnya berani speak up di meeting hari ini! Small win but feels huge for me"</div>
+                        <div class="activity-meta">
+                            <i class="fas fa-clock"></i> 1 jam yang lalu • 
+                            <i class="fas fa-heart"></i> 18 dukungan
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-avatar">L</div>
+                    <div class="activity-content">
+                        <h5>Lisa berbagi tips di grup WhatsApp Anxiety Support</h5>
+                        <div class="activity-text">"5 teknik grounding yang bisa dilakukan saat serangan panik - sudah saya coba dan works!"</div>
+                        <div class="activity-meta">
+                            <i class="fas fa-clock"></i> 2 jam yang lalu • 
+                            <i class="fab fa-whatsapp"></i> WhatsApp Group
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <!-- Modal for Support Message -->
+    <div id="supportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-heart"></i> Kirim Pesan Dukungan</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="form-group">
+                <label>Pesan Anda:</label>
+                <textarea class="form-control" rows="4" placeholder="Tulis pesan dukungan yang positif dan membangun..."></textarea>
+            </div>
+            <div class="form-group">
+                <div class="anonymous-toggle">
+                    <input type="checkbox" id="anonymous-support">
+                    <label for="anonymous-support">Kirim secara anonim</label>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="sendSupportMessage()">
+                <i class="fas fa-paper-plane"></i> Kirim Dukungan
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal for New Post -->
+    <div id="newPostModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Buat Post Baru</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="form-group">
+                <label>Kategori:</label>
+                <select class="form-control" id="post-category">
+                    <option value="stress">Stress & Burnout</option>
+                    <option value="depression">Depresi & Mood</option>
+                    <option value="anxiety">Kecemasan & Anxiety</option>
+                    <option value="relationships">Hubungan & Keluarga</option>
+                    <option value="growth">Self-Growth & Motivasi</option>
+                    <option value="sharing">Sharing & Curhat</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Judul:</label>
+                <input type="text" class="form-control" placeholder="Judul diskusi...">
+            </div>
+            <div class="form-group">
+                <label>Konten:</label>
+                <textarea class="form-control" rows="6" placeholder="Bagikan pengalaman, pertanyaan, atau tips Anda..."></textarea>
+            </div>
+            <div class="form-group">
+                <div class="anonymous-toggle">
+                    <input type="checkbox" id="anonymous-post">
+                    <label for="anonymous-post">Posting secara anonim</label>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="createPost()">
+                <i class="fas fa-paper-plane"></i> Buat Post
+            </button>
+        </div>
+    </div>
+
+    <!-- WhatsApp Group Join Modal -->
+    <div id="whatsappJoinModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fab fa-whatsapp"></i> Bergabung dengan Grup WhatsApp</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="form-group">
+                <h4 id="group-title"></h4>
+                <p>Sebelum bergabung, harap baca dan setujui pedoman grup:</p>
+                <ul style="text-align: left; margin: 15px 0;">
+                    <li>Hormati semua anggota grup</li>
+                    <li>Jaga privasi dan kerahasiaan</li>
+                    <li>Berikan dukungan yang positif</li>
+                    <li>No spam atau promosi</li>
+                    <li>Gunakan bahasa yang sopan</li>
+                </ul>
+            </div>
+            <div class="form-group">
+                <div class="anonymous-toggle">
+                    <input type="checkbox" id="agree-guidelines" required>
+                    <label for="agree-guidelines">Saya setuju dengan pedoman grup</label>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="proceedToWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Lanjut ke WhatsApp
+            </button>
+        </div>
+    </div>
+    
+    <!-- Include Footer -->
+    <div>
+        {% include 'footer.html' %}
+    </div>
+</body>
+</html>

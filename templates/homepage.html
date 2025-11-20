@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeCare - Platform AI Kesehatan Mental 24/7</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='homepage.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+</head>
+<body>
+    <!-- Include Navbar -->
+    {% include 'navbar.html' %}
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <div class="content-wrapper">
+            <!-- Hero Section -->
+            <div class="hero-card">
+                <div class="hero-header">
+                    <h1>Selamat Datang di WeCare</h1>
+                    <p>Platform AI Kesehatan Mental Terpercaya</p>
+                    <div class="status-indicator">
+                        <i class="fas fa-circle" style="color: #2DC5A1; font-size: 0.7rem;"></i> Tersedia 24/7
+                    </div>
+                </div>
+                <div class="hero-content">
+                    <p class="hero-description">
+                        WeCare adalah platform AI yang dirancang untuk menjadi teman curhat terpercaya, tersedia 24/7. Di sini, Anda bisa berbagi apa saja—mulai dari kecemasan harian, stres kerja, hingga perjalanan hidup anda.
+                        <br><br>
+                        WeCare akan mendengarkan dan memberikan dukungan yang Anda butuhkan. Jika Anda merasa perlu berbicara lebih lanjut, kami akan menghubungkan Anda dengan psikolog atau psikiater profesional melalui sesi privat atau grup.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="{{ url_for('chatbot') }}" class="btn-primary">Mulai Chatbot AI</a>
+                        <button class="btn-secondary" onclick="scrollToServices()">Lihat Layanan</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Section -->
+            <div class="services-card" id="layanan">
+                <div class="section-header">
+                    <h2>Layanan WeCare</h2>
+                    <p>Pilih layanan yang sesuai dengan kebutuhan Anda</p>
+                </div>
+
+                <div class="menu-toggle">
+                    <button class="menu-toggle-btn" onclick="toggleServices()">
+                        <i class="fas fa-chevron-down"></i> Lihat Semua Layanan
+                    </button>
+                </div>
+
+                <div class="services-grid" id="servicesGrid">
+                    <a href="{{ url_for('konsultasi') }}" class="service-item">
+                        <div class="service-badge">PREMIUM</div>
+                        <i class="fas fa-user-md"></i>
+                        <h3>Sesi Spesialis</h3>
+                        <p>Konsultasi dengan psikolog profesional via call, chat, atau meetup</p>
+                    </a>
+
+                    <a href="{{ url_for('chatbot') }}" class="service-item">
+                        <div class="service-badge">GRATIS</div>
+                        <i class="fas fa-robot"></i>
+                        <h3>Chatbot AI</h3>
+                        <p>Dukungan instan 24/7 dari AI yang empati</p>
+                    </a>
+
+                    <a href="{{ url_for('mood_tracker') }}" class="service-item">
+                        <div class="service-badge">PREMIUM</div>
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Mood Tracker</h3>
+                        <p>Pantau dan analisis mood harian Anda</p>
+                    </a>
+
+                    <a href="{{ url_for('komunitas') }}" class="service-item">
+                        <div class="service-badge">GRATIS</div>
+                        <i class="fas fa-users"></i>
+                        <h3>Community Chat</h3>
+                        <p>Bergabung dengan komunitas support</p>
+                    </a>
+
+                    <a href="#articles" class="service-item">
+                        <div class="service-badge">GRATIS</div>
+                        <i class="fas fa-book"></i>
+                        <h3>Artikel & Edukasi</h3>
+                        <p>Baca artikel psikologi dan tips mental health</p>
+                    </a>
+
+                    <a href="#meditation" class="service-item">
+                        <div class="service-badge">PREMIUM</div>
+                        <i class="fas fa-meditation"></i>
+                        <h3>Meditasi & Relaksasi</h3>
+                        <p>Audio guided meditation dan latihan pernapasan</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-card">
+                <div class="section-header">
+                    <h2>Fitur Utama</h2>
+                    <p>Dapatkan akses ke berbagai fitur untuk mendukung kesehatan mental Anda</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <h4>💚 Fitur Gratis</h4>
+                        <ul class="feature-list">
+                            <li>Chat AI dasar untuk konsultasi ringan</li>
+                            <li>Artikel edukasi kesehatan mental</li>
+                            <li>Tips harian & reminder mindfulness</li>
+                            <li>Berita terkini mental health</li>
+                            <li>Community chat & forum diskusi</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-item">
+                        <h4>⭐ Fitur Premium</h4>
+                        <ul class="feature-list">
+                            <li>AI Therapy Chat personal & mendalam</li>
+                            <li>Mood Tracker & Journal lengkap</li>
+                            <li>Meditasi & Audio relaksasi eksklusif</li>
+                            <li>Konsultasi dengan Spesialis</li>
+                            <li>Analisis psikologi mendalam</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-item">
+                        <h4>🔒 Keamanan & Privasi</h4>
+                        <ul class="feature-list">
+                            <li>Enkripsi end-to-end pada semua chat</li>
+                            <li>Data pribadi terlindungi 100%</li>
+                            <li>Sesi anonim tersedia</li>
+                            <li>Compliance dengan standar medis</li>
+                            <li>Server Indonesia yang aman</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-card">
+                <div class="section-header">
+                    <h2>Dipercaya Ribuan Pengguna</h2>
+                    <p>Statistik layanan WeCare hingga saat ini</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="5000">0</div>
+                        <div class="stat-label">Pengguna Aktif</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="100">0</div>
+                        <div class="stat-label">Psikolog Profesional</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Dukungan Online</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="98">0</div>
+                        <div class="stat-label">% Kepuasan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include Footer -->
+    {% include 'footer.html' %}
+
+    <script src="{{ url_for('static', filename='js/homepage.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot - WeCare</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Link ke CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='chatbot.css') }}">
+    
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Include Navbar -->
+    <div>
+        {% include 'navbar.html' %}
+    </div>
+
+    <!-- Konten Utama: Chatbot -->
+    <main class="chat-main-content">
+        <div class="chat-container">
+            <div class="chat-header">
+                <h1>WeCare🤖</h1>
+                <p>Teman virtual untuk kesehatan mentalmu</p>
+                <div class="menu-indicator" id="menuIndicator">Mode Default</div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    <div class="message-content"> 
+                        Halo! Selamat datang di Mental Health Chatbot. Aku di sini untuk mendampingi dan memberikan dukungan untuk kesehatan mentalmu. Pilih menu di bawah sesuai kebutuhanmu, atau langsung mulai ngobrol! Apa ada yang bisa aku bantu hari ini?😊
+                    </div>
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator">
+                Wecare sedang mengetik
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="menu-toggle">
+                    <button class="menu-toggle-btn" onclick="toggleMenu()" title="Pilih Mode">☰</button>
+                </div>
+                
+                <div class="menu-options" id="menuOptions">
+                    <button type="button" onclick="selectMenu('Seminar')">Seminar</button>
+                    <button type="button" onclick="selectMenu('Curhat')">Curhat</button>
+                    <button type="button" onclick="selectMenu('Konsultasi')">Konsultasi</button>
+                    <button type="button" onclick="selectMenu('Komunitas')">Komunitas</button>
+                    <button type="button" onclick="selectMenu('Mood Tracker')">Mood Tracker</button>
+                    <button type="button" onclick="selectMenu('Diagnosa')">Diagnosa</button>
+                    <button type="button" onclick="resetMenu()" class="reset-btn">Back</button>
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" id="messageInput" placeholder="Ketik pesanmu di sini..." maxlength="500">
+                    <button id="sendButton" onclick="sendMessage()">Kirim</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Include Footer -->
+    <div>
+        {% include 'footer.html' %}
+    </div>
+
+    <!-- Script JS untuk Chatbot -->
+    <script src="{{ url_for('static', filename='chatbot.js') }}" defer></script>
+</body>
+</html>

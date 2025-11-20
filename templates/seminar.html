@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot - WeCare</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Link ke CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='seminar.css') }}">
+    
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Include Navbar -->
+    <div>
+        {% include 'navbar.html' %}
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Page Title -->
+        <div class="page-title">
+            <h1>Seminar & Webinar</h1>
+            <p>Tingkatkan Literasi Kesehatan Mental Bersama Para Ahli</p>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-title">
+                <i class="fas fa-filter"></i> Filter Berdasarkan Topik
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-th"></i> Semua Topik
+                </button>
+                <button class="filter-btn" data-filter="stress">
+                    <i class="fas fa-brain"></i> Stress Management
+                </button>
+                <button class="filter-btn" data-filter="depresi">
+                    <i class="fas fa-heart-broken"></i> Depresi
+                </button>
+                <button class="filter-btn" data-filter="produktivitas">
+                    <i class="fas fa-rocket"></i> Produktivitas
+                </button>
+                <button class="filter-btn" data-filter="self-love">
+                    <i class="fas fa-heart"></i> Self-Love
+                </button>
+                <button class="filter-btn" data-filter="anxiety">
+                    <i class="fas fa-shield-alt"></i> Anxiety
+                </button>
+                <button class="filter-btn" data-filter="workplace">
+                    <i class="fas fa-briefcase"></i> Workplace Mental Health
+                </button>
+            </div>
+        </div>
+
+        <!-- Calendar Section -->
+        <div class="calendar-section">
+            <div class="calendar-header">
+                <h2 class="calendar-title">
+                    <i class="fas fa-calendar-alt"></i> Event Terjadwal
+                </h2>
+                <div class="view-toggle">
+                    <button class="view-btn active">Minggu Ini</button>
+                    <button class="view-btn">Bulan Ini</button>
+                    <button class="view-btn">Mendatang</button>
+                </div>
+            </div>
+
+            <!-- Seminar Grid -->
+            <div class="seminar-grid">
+                <!-- Live Seminar -->
+                <div class="seminar-card" data-category="stress">
+                    <div class="status-badge status-live">
+                        <i class="fas fa-circle"></i> Live Now
+                    </div>
+                    <div class="seminar-header">
+                        <div class="seminar-date">
+                            <i class="fas fa-calendar"></i> Hari ini, 25 September 2025 • 19:00 WIB
+                        </div>
+                        <h3 class="seminar-title">Mengelola Stress di Era Digital: Strategi Praktis untuk Generasi Modern</h3>
+                        <div class="seminar-format">
+                            <i class="fas fa-video"></i> Online
+                        </div>
+                    </div>
+                    <div class="seminar-body">
+                        <div class="speaker-info">
+                            <div class="speaker-avatar">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <div class="speaker-details">
+                                <h4>Dr. Sarah Wijaya, M.Psi</h4>
+                                <p>Psikolog Klinis • 15 tahun pengalaman</p>
+                            </div>
+                        </div>
+                        <p class="seminar-description">
+                            Pelajari teknik-teknik praktis untuk mengelola stress dalam kehidupan sehari-hari, khususnya dalam menghadapi tantangan era digital.
+                        </p>
+                        <div class="seminar-info">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>90 menit</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-users"></i>
+                                <span>247 peserta</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-certificate"></i>
+                                <span>Sertifikat</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-video"></i>
+                                <span>Rekaman</span>
+                            </div>
+                        </div>
+                        <div class="seminar-actions">
+                            <button class="register-btn">
+                                <i class="fas fa-play"></i> Join Sekarang
+                            </button>
+                            <button class="share-btn">
+                                <i class="fas fa-share"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Seminar 1 -->
+                <div class="seminar-card" data-category="self-love">
+                    <div class="status-badge status-upcoming">
+                        <i class="fas fa-clock"></i> Mendatang
+                    </div>
+                    <div class="seminar-header">
+                        <div class="seminar-date">
+                            <i class="fas fa-calendar"></i> 28 September 2025 • 10:00 WIB
+                        </div>
+                        <h3 class="seminar-title">Self-Love Journey: Membangun Hubungan Positif dengan Diri Sendiri</h3>
+                        <div class="seminar-format">
+                            <i class="fas fa-video"></i> Online
+                        </div>
+                    </div>
+                    <div class="seminar-body">
+                        <div class="speaker-info">
+                            <div class="speaker-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="speaker-details">
+                                <h4>Dr. Ahmad Rizki</h4>
+                                <p>Psikiater • Founder WeCare</p>
+                            </div>
+                        </div>
+                        <p class="seminar-description">
+                            Workshop interaktif untuk memahami konsep self-love yang sehat dan membangun self-worth yang kuat dalam kehidupan sehari-hari.
+                        </p>
+                        <div class="seminar-info">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>120 menit</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-users"></i>
+                                <span>89/150 peserta</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-certificate"></i>
+                                <span>Sertifikat</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-gift"></i>
+                                <span>Workbook PDF</span>
+                            </div>
+                        </div>
+                        <div class="seminar-actions">
+                            <button class="register-btn">
+                                <i class="fas fa-user-plus"></i> Daftar Sekarang
+                            </button>
+                            <button class="share-btn">
+                                <i class="fas fa-share"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Seminar 2 -->
+                <div class="seminar-card" data-category="workplace">
+                    <div class="status-badge status-upcoming">
+                        <i class="fas fa-clock"></i> Mendatang
+                    </div>
+                    <div class="seminar-header">
+                        <div class="seminar-date">
+                            <i class="fas fa-calendar"></i> 2 Oktober 2025 • 14:00 WIB
+                        </div>
+                        <h3 class="seminar-title">Mental Health di Tempat Kerja: Membangun Lingkungan Kerja yang Sehat</h3>
+                        <div class="seminar-format">
+                            <i class="fas fa-map-marker-alt"></i> Hybrid
+                        </div>
+                    </div>
+                    <div class="seminar-body">
+                        <div class="speaker-info">
+                            <div class="speaker-avatar">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div class="speaker-details">
+                                <h4>Lisa Anggraini, M.Psi</h4>
+                                <p>Industrial Psychologist</p>
+                            </div>
+                        </div>
+                        <p class="seminar-description">
+                            Seminar khusus untuk HR dan manajemen perusahaan tentang pentingnya menciptakan work-life balance dan mengatasi burnout.
+                        </p>
+                        <div class="seminar-info">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>180 menit</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-users"></i>
+                                <span>45/100 peserta</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Jakarta & Online</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-coffee"></i>
+                                <span>Networking Session</span>
+                            </div>
+                        </div>
+                        <div class="seminar-actions">
+                            <button class="register-btn">
+                                <i class="fas fa-user-plus"></i> Daftar Sekarang
+                            </button>
+                            <button class="share-btn">
+                                <i class="fas fa-share"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Seminar 3 -->
+                <div class="seminar-card" data-category="anxiety">
+                    <div class="status-badge status-upcoming">
+                        <i class="fas fa-clock"></i> Mendatang
+                    </div>
+                    <div class="seminar-header">
+                        <div class="seminar-date">
+                            <i class="fas fa-calendar"></i> 5 Oktober 2025 • 19:30 WIB
+                        </div>
+                        <h3 class="seminar-title">Mengatasi Anxiety: Teknik Grounding dan Mindfulness</h3>
+                        <div class="seminar-format">
+                            <i class="fas fa-video"></i> Online
+                        </div>
+                    </div>
+                    <div class="seminar-body">
+                        <div class="speaker-info">
+                            <div class="speaker-avatar">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="speaker-details">
+                                <h4>Dani Kurniawan, M.Psi</h4>
+                                <p>Mindfulness Coach • Certified Therapist</p>
+                            </div>
+                        </div>
+                        <p class="seminar-description">
+                            Workshop praktis untuk mempelajari teknik-teknik grounding dan mindfulness yang efektif dalam mengatasi kecemasan dan panic attack.
+                        </p>
+                        <div class="seminar-info">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>90 menit</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-users"></i>
+                                <span>12/80 peserta</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-certificate"></i>
+                                <span>Sertifikat</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-headphones"></i>
+                                <span>Audio Guide</span>
+                            </div>
+                        </div>
+                        <div class="seminar-actions">
+                            <button class="register-btn">
+                                <i class="fas fa-user-plus"></i> Daftar Sekarang
+                            </button>
+                            <button class="share-btn">
+                                <i class="fas fa-share"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recorded Seminars Section -->
+        <div class="recorded-section">
+            <div class="recorded-section-header">
+                <h2>Library Rekaman Seminar</h2>
+                <p>Akses kembali materi seminar yang telah berlangsung</p>
+            </div>
+
+            <div class="recorded-grid">
+                <div class="recorded-card">
+                    <div class="recorded-thumbnail">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="recorded-content">
+                        <h4 class="recorded-title">Mengenali Tanda-tanda Burnout dan Cara Mengatasinya</h4>
+                        <div class="recorded-meta">
+                            <span><i class="fas fa-calendar"></i> 15 Sep 2025</span>
+                            <span><i class="fas fa-clock"></i> 90 menit</span>
+                        </div>
+                        <button class="watch-btn">
+                            <i class="fas fa-play"></i> Tonton
+                        </button>
+                    </div>
+                </div>
+
+                <div class="recorded-card">
+                    <div class="recorded-thumbnail">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="recorded-content">
+                        <h4 class="recorded-title">Mindfulness untuk Pemula: Teknik Dasar Meditasi</h4>
+                        <div class="recorded-meta">
+                            <span><i class="fas fa-calendar"></i> 8 Sep 2025</span>
+                            <span><i class="fas fa-clock"></i> 120 menit</span>
+                        </div>
+                        <button class="watch-btn">
+                            <i class="fas fa-play"></i> Tonton
+                        </button>
+                    </div>
+                </div>
+
+                <div class="recorded-card">
+                    <div class="recorded-thumbnail">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="recorded-content">
+                        <h4 class="recorded-title">Komunikasi Efektif dalam Hubungan Interpersonal</h4>
+                        <div class="recorded-meta">
+                            <span><i class="fas fa-calendar"></i> 1 Sep 2025</span>
+                            <span><i class="fas fa-clock"></i> 105 menit</span>
+                        </div>
+                        <button class="watch-btn">
+                            <i class="fas fa-play"></i> Tonton
+                        </button>
+                    </div>
+                </div>
+
+                <div class="recorded-card">
+                    <div class="recorded-thumbnail">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="recorded-content">
+                        <h4 class="recorded-title">Parenting & Mental Health: Mendidik Anak di Era Digital</h4>
+                        <div class="recorded-meta">
+                            <span><i class="fas fa-calendar"></i> 25 Agu 2025</span>
+                            <span><i class="fas fa-clock"></i> 150 menit</span>
+                        </div>
+                        <button class="watch-btn">
+                            <i class="fas fa-play"></i> Tonton
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div class="benefits-section">
+            <div class="section-header">
+                <h2>Manfaat Mengikuti Seminar WeCare</h2>
+                <p>Dapatkan keuntungan maksimal dari setiap sesi pembelajaran</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h4>Ilmu & Tips Praktis</h4>
+                    <p>Dapatkan pengetahuan langsung dari profesional berpengalaman dengan tips yang dapat langsung diterapkan</p>
+                </div>
+
+                <div class="benefit-item">
+                    <i class="fas fa-globe"></i>
+                    <h4>Akses Tanpa Batas Lokasi</h4>
+                    <p>Ikuti seminar dari mana saja melalui platform online, tanpa hambatan geografis</p>
+                </div>
+
+                <div class="benefit-item">
+                    <i class="fas fa-video"></i>
+                    <h4>Rekaman & Materi</h4>
+                    <p>Akses rekaman seminar dan materi presentasi untuk dipelajari kembali kapan saja</p>
+                </div>
+
+                <div class="benefit-item">
+                    <i class="fas fa-users"></i>
+                    <h4>Networking</h4>
+                    <p>Kesempatan berjejaring dengan peserta lain dan berinteraksi langsung dengan pembicara</p>
+                </div>
+
+                <div class="benefit-item">
+                    <i class="fas fa-certificate"></i>
+                    <h4>Sertifikat Resmi</h4>
+                    <p>Dapatkan e-sertifikat yang dapat menambah value dalam CV atau portofolio profesional Anda</p>
+                </div>
+
+                <div class="benefit-item">
+                    <i class="fas fa-clock"></i>
+                    <h4>Fleksibilitas Waktu</h4>
+                    <p>Pilihan jadwal yang beragam, termasuk sesi weekend untuk pekerja dan mahasiswa</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Include Footer -->
+    <div>
+        {% include 'footer.html' %}
+    </div>
+</body>
+</html>
